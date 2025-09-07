@@ -29,7 +29,7 @@ public class HibernateApplication {
     }
 
     private void deleteInstructorDetailById(AppDAO appDAO) {
-        int theId = 2;
+        int theId = 3;
         System.out.println("id is : " + theId);
         appDAO.deleteInstructorDetail(theId);
         System.out.println("Deleted");
