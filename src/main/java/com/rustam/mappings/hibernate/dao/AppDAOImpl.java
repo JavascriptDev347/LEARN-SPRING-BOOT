@@ -1,6 +1,7 @@
 package com.rustam.mappings.hibernate.dao;
 
 import com.rustam.mappings.hibernate.entity.Instructor;
+import com.rustam.mappings.hibernate.entity.InstructorDetail;
 import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -33,5 +34,17 @@ public class AppDAOImpl implements AppDAO {
         Instructor theInstructor = entityManager.find(Instructor.class, id);
         entityManager.remove(theInstructor);
 
+    }
+
+    @Override
+    public InstructorDetail findInstructorDetailById(int id) {
+        return entityManager.find(InstructorDetail.class, id);
+    }
+
+    @Override
+    @Transactional
+    public void deleteInstructorDetail(int id) {
+        InstructorDetail instructorDetail = entityManager.find(InstructorDetail.class, id);
+        entityManager.remove(instructorDetail);
     }
 }

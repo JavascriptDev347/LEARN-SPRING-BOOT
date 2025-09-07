@@ -20,8 +20,28 @@ public class HibernateApplication {
         return runner -> {
 //            createInstructor(appDAO);
 //            findInstructor(appDAO);
-            deleteInstructor(appDAO);
+//            deleteInstructor(appDAO);
+//            findInstructorDetail(appDAO);
+            deleteInstructorDetailById(appDAO);
         };
+
+
+    }
+
+    private void deleteInstructorDetailById(AppDAO appDAO) {
+        int theId = 2;
+        System.out.println("id is : " + theId);
+        appDAO.deleteInstructorDetail(theId);
+        System.out.println("Deleted");
+    }
+
+    private void findInstructorDetail(AppDAO appDAO) {
+        int theId = 2;
+        System.out.println("the id " + theId);
+        InstructorDetail instructorDetail = appDAO.findInstructorDetailById(theId);
+        System.out.println("instructor detail: " + instructorDetail);
+        System.out.println("get instructor: " + instructorDetail.getInstructor());
+
     }
 
     private void deleteInstructor(AppDAO appDAO) {
