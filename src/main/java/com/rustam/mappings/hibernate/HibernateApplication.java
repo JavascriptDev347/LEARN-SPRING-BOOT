@@ -1,6 +1,7 @@
 package com.rustam.mappings.hibernate;
 
 import com.rustam.mappings.hibernate.dao.AppDAO;
+import com.rustam.mappings.hibernate.entity.Course;
 import com.rustam.mappings.hibernate.entity.Instructor;
 import com.rustam.mappings.hibernate.entity.InstructorDetail;
 import org.springframework.boot.CommandLineRunner;
@@ -22,10 +23,43 @@ public class HibernateApplication {
 //            findInstructor(appDAO);
 //            deleteInstructor(appDAO);
 //            findInstructorDetail(appDAO);
-            deleteInstructorDetailById(appDAO);
+//            deleteInstructorDetailById(appDAO);
+//            createInstructorWithCourses(appDAO);
+
+            findInstructorWithCourses(appDAO);
         };
 
 
+    }
+
+    private void findInstructorWithCourses(AppDAO appDAO) {
+        int theId = 1;
+
+        System.out.println("finding intructor id is: " + theId);
+
+        Instructor theInstructor = appDAO.findInstructorById(theId);
+        System.out.println("instructor: " + theInstructor);
+        System.out.println("get courses " + theInstructor.getCourses());
+        System.out.println("Done !!!");
+    }
+
+    private void createInstructorWithCourses(AppDAO appDAO) {
+        Instructor instructor = new Instructor("Susan", "seusn", "susen@gmail.com");
+        InstructorDetail instructorDetail = new InstructorDetail("youtube.com", "Soccerenka");
+
+        instructor.setInstructorDetail(instructorDetail);
+        System.out.println("saving instructor: " + instructor);
+
+
+        Course courseOne = new Course("Guitar");
+        Course courseTwo = new Course("Soccer");
+        Course courseThree = new Course("Pinbol");
+        instructor.add(courseOne);
+        instructor.add(courseTwo);
+        instructor.add(courseThree);
+
+        appDAO.save(instructor);
+        System.out.println("inst saved");
     }
 
     private void deleteInstructorDetailById(AppDAO appDAO) {
