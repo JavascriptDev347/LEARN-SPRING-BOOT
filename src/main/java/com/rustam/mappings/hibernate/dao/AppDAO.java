@@ -1,7 +1,10 @@
 package com.rustam.mappings.hibernate.dao;
 
+import com.rustam.mappings.hibernate.entity.Course;
 import com.rustam.mappings.hibernate.entity.Instructor;
 import com.rustam.mappings.hibernate.entity.InstructorDetail;
+
+import java.util.List;
 
 public interface AppDAO {
 
@@ -14,4 +17,19 @@ public interface AppDAO {
     InstructorDetail findInstructorDetailById(int id);
 
     void deleteInstructorDetail(int id);
+
+    List<Course> findCoursesByInstructorId(int id);
+
+    Instructor findInstructorByIdJoinFetch(int id);
+
+    void update(Instructor instructor);
+
+    Course findCourseById(int id);
+
+    void updateCourse(Course course);
+
+    void deleteCourseById(int id);
+
+    void save(Course course);
+
 }

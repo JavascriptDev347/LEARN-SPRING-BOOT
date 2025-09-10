@@ -9,6 +9,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class HibernateApplication {
 
@@ -25,11 +27,63 @@ public class HibernateApplication {
 //            findInstructorDetail(appDAO);
 //            deleteInstructorDetailById(appDAO);
 //            createInstructorWithCourses(appDAO);
+//            findInstructorWithCourses(appDAO);
+//            findCourseWithInstructorId(appDAO);
+//            findInstructorWithCoursesJoinFetch(appDAO);
+//            updateInstructor(appDAO);
+//            updateCourseById(appDAO);
 
-            findInstructorWithCourses(appDAO);
+            deleteCourseById(appDAO);
         };
 
 
+    }
+
+    private void deleteCourseById(AppDAO appDAO) {
+        int id = 10;
+
+        appDAO.deleteCourseById(id);
+        System.out.println("DONE");
+    }
+
+    private void updateCourseById(AppDAO appDAO) {
+
+        int theId = 10;
+        System.out.println("finding course id : " + theId);
+        Course course = appDAO.findCourseById(theId);
+        course.setTitle("New course 2025 !!! ");
+        appDAO.updateCourse(course);
+        System.out.println("DONE " + course);
+
+    }
+
+    private void updateInstructor(AppDAO appDAO) {
+        int id = 1;
+
+        Instructor instructor = appDAO.findInstructorById(id);
+        instructor.setLastName("New last nema");
+        appDAO.update(instructor);
+        System.out.println("DONE!!! " + instructor);
+    }
+
+    private void findInstructorWithCoursesJoinFetch(AppDAO appDAO) {
+
+        int theId = 1;
+        System.out.println("id " + theId);
+        Instructor instructor = appDAO.findInstructorByIdJoinFetch(theId);
+        System.out.println("instructor " + instructor);
+        System.out.println("courses " + instructor.getCourses());
+    }
+
+    private void findCourseWithInstructorId(AppDAO appDAO) {
+        int id = 1;
+        Instructor instructor = appDAO.findInstructorById(id);
+        System.out.println("instructor: " + instructor);
+
+        List<Course> courses = appDAO.findCoursesByInstructorId(id);
+        instructor.setCourses(courses);
+
+        System.out.println("instructor courses: " + instructor.getCourses());
     }
 
     private void findInstructorWithCourses(AppDAO appDAO) {
@@ -79,7 +133,7 @@ public class HibernateApplication {
     }
 
     private void deleteInstructor(AppDAO appDAO) {
-        int id = 1;
+        int id = 2;
         System.out.println("delete id is : " + id);
         appDAO.deleteInstructorById(id);
         System.out.println("Deleted");

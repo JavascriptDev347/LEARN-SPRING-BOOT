@@ -1,11 +1,15 @@
 package com.rustam.mappings.hibernate.dao;
 
+import com.rustam.mappings.hibernate.entity.Course;
 import com.rustam.mappings.hibernate.entity.Instructor;
 import com.rustam.mappings.hibernate.entity.InstructorDetail;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.TypedQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Repository
 public class AppDAOImpl implements AppDAO {
@@ -32,7 +36,17 @@ public class AppDAOImpl implements AppDAO {
     @Transactional
     public void deleteInstructorById(int id) {
         Instructor theInstructor = entityManager.find(Instructor.class, id);
+
+        System.out.println("instructor " + theInstructor);
+        List<Course> courses = theInstructor.getCourses();
+        System.out.println("Courses " + courses);
+        for (Course course : courses) {
+            course.setInstructor(null);
+        }
+
         entityManager.remove(theInstructor);
+
+        System.out.println("DONE !!!");
 
     }
 
@@ -48,4 +62,52 @@ public class AppDAOImpl implements AppDAO {
         instructorDetail.getInstructor().setInstructorDetail(null);
         entityManager.remove(instructorDetail);
     }
+
+    @Override
+    public List<Course> findCoursesByInstructorId(int id) {
+        TypedQuery<Course> courseTypedQuery = entityManager.createQuery("from Course where instructor.id=:data", Course.class);
+        courseTypedQuery.setParameter("data", id);
+        List<Course> courses = courseTypedQuery.getResultList();
+        return courses;
+    }
+
+    @Override
+    public Instructor findInstructorByIdJoinFetch(int id) {
+        TypedQuery<Instructor> instructorTypedQuery = entityManager.createQuery("select i from Instructor i " + "JOIN FETCH i.courses " + "JOIN FETCH i.instructorDetail " + "where i.id = :data", Instructor.class);
+        instructorTypedQuery.setParameter("data", id);
+        Instructor instructor = instructorTypedQuery.getSingleResult();
+
+        return instructor;
+    }
+
+    @Override
+    @Transactional
+    public void update(Instructor instructor) {
+        entityManager.merge(instructor);
+    }
+
+    @Override
+    public Course findCourseById(int id) {
+        return entityManager.find(Course.class, id);
+    }
+
+    @Override
+    @Transactional
+    public void updateCourse(Course course) {
+        entityManager.merge(course);
+    }
+
+    @Override
+    @Transactional
+    public void deleteCourseById(int id) {
+        Course course = entityManager.find(Course.class, id);
+        entityManager.remove(course);
+    }
+
+    @Override
+    @Transactional
+    public void save(Course course) {
+        entityManager.persist(course);
+    }
+
 }
