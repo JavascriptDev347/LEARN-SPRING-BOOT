@@ -110,4 +110,19 @@ public class AppDAOImpl implements AppDAO {
         entityManager.persist(course);
     }
 
+    @Override
+    public Course findCourseAndReviewsByCourseId(int id) {
+
+        TypedQuery<Course> typedQuery = entityManager.createQuery(
+                "select c from Course c "
+                        + "JOIN FETCH c.reviews "
+                        + "where c.id=:data",
+                Course.class
+        );
+
+        typedQuery.setParameter("data", id);
+
+        return typedQuery.getSingleResult();
+    }
+
 }

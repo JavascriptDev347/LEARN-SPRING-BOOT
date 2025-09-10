@@ -23,9 +23,9 @@ public class Course {
     @JoinColumn(name = "instructor_id")
     private Instructor instructor;
 
-    @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     @JoinColumn(name = "course_id")
-    List<Review> reviews;
+    private List<Review> reviews;
 
 
     public Course() {
@@ -67,12 +67,12 @@ public class Course {
         this.reviews = reviews;
     }
 
-    public void addReview(Review review) {
+    public void addReview(Review theReview) {
         if (reviews == null) {
             reviews = new ArrayList<>();
         }
 
-        reviews.add(review);
+        reviews.add(theReview);
     }
 
     @Override

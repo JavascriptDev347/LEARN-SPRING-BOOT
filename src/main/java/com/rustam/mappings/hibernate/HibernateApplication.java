@@ -4,6 +4,7 @@ import com.rustam.mappings.hibernate.dao.AppDAO;
 import com.rustam.mappings.hibernate.entity.Course;
 import com.rustam.mappings.hibernate.entity.Instructor;
 import com.rustam.mappings.hibernate.entity.InstructorDetail;
+import com.rustam.mappings.hibernate.entity.Review;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -32,11 +33,39 @@ public class HibernateApplication {
 //            findInstructorWithCoursesJoinFetch(appDAO);
 //            updateInstructor(appDAO);
 //            updateCourseById(appDAO);
-
-            deleteCourseById(appDAO);
+//            deleteCourseById(appDAO);
+//            createCourseAndReview(appDAO);
+//            retriveCourseAndReviews(appDAO);
+            deleteCourseAndReviews(appDAO);
         };
 
 
+    }
+
+    private void deleteCourseAndReviews(AppDAO appDAO) {
+        int id = 10;
+        appDAO.deleteCourseById(id);
+        System.out.println("DONE !!!");
+    }
+
+    private void retriveCourseAndReviews(AppDAO appDAO) {
+        int id = 10;
+        Course course = appDAO.findCourseAndReviewsByCourseId(id);
+
+        System.out.println("Course: " + course);
+        System.out.println("Reviews " + course.getReviews());
+
+    }
+
+    private void createCourseAndReview(AppDAO appDAO) {
+        Course course = new Course("Java");
+
+        course.addReview(new Review("Great course"));
+        course.addReview(new Review("Vo'ladi"));
+        course.addReview(new Review("Java N1"));
+        System.out.println("save course " + course);
+
+        appDAO.save(course);
     }
 
     private void deleteCourseById(AppDAO appDAO) {
