@@ -3,6 +3,7 @@ package com.rustam.mappings.hibernate.dao;
 import com.rustam.mappings.hibernate.entity.Course;
 import com.rustam.mappings.hibernate.entity.Instructor;
 import com.rustam.mappings.hibernate.entity.InstructorDetail;
+import com.rustam.mappings.hibernate.entity.Student;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -123,6 +124,45 @@ public class AppDAOImpl implements AppDAO {
         typedQuery.setParameter("data", id);
 
         return typedQuery.getSingleResult();
+    }
+
+    @Override
+    public Course findCourseAndStudentsByCourseId(int id) {
+        TypedQuery<Course> query = entityManager.createQuery(
+                "select c from Course c "
+                        + "JOIN FETCH c.students "
+                        + "where c.id=:data", Course.class
+        );
+        query.setParameter("data", id);
+
+        Course course = query.getSingleResult();
+        return course;
+    }
+
+    @Override
+    public Student findStudentAndCoursesByStudentId(int id) {
+        TypedQuery<Student> query = entityManager.createQuery(
+                "select s from Student s "
+                        + "JOIN FETCH s.courses "
+                        + "where s.id=:data", Student.class
+        );
+        query.setParameter("data", id);
+
+        Student student = query.getSingleResult();
+        return student;
+    }
+
+    @Override
+    @Transactional
+    public void update(Student student) {
+        entityManager.merge(student);
+    }
+
+    @Override
+    @Transactional
+    public void deleteStudentById(int id) {
+        Student student = entityManager.find(Student.class, id);
+        entityManager.remove(student);
     }
 
 }

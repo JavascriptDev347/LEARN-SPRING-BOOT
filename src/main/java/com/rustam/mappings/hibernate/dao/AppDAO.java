@@ -3,6 +3,7 @@ package com.rustam.mappings.hibernate.dao;
 import com.rustam.mappings.hibernate.entity.Course;
 import com.rustam.mappings.hibernate.entity.Instructor;
 import com.rustam.mappings.hibernate.entity.InstructorDetail;
+import com.rustam.mappings.hibernate.entity.Student;
 
 import java.util.List;
 
@@ -34,4 +35,13 @@ public interface AppDAO {
 
 
     Course findCourseAndReviewsByCourseId(int id);
+
+    Course findCourseAndStudentsByCourseId(int id);
+
+    Student findStudentAndCoursesByStudentId(int id);
+
+    void update(Student student);
+
+
+    void deleteStudentById(int id);
 }
